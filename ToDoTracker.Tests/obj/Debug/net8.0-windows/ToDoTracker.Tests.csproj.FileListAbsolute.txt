@@ -1,0 +1,7 @@
+d:\Google Drive Sync\Computer\ToDoTracker\ToDoTracker.Tests\bin\Debug\net8.0-windows\.msCoverageSourceRootsMapping_ToDoTracker.Tests
+d:\Google Drive Sync\Computer\ToDoTracker\ToDoTracker.Tests\bin\Debug\net8.0-windows\CoverletSourceRootsMapping_ToDoTracker.Tests
+d:\Google Drive Sync\Computer\ToDoTracker\ToDoTracker.Tests\obj\Debug\net8.0-windows\ToDoTracker.Tests.csproj.AssemblyReference.cache
+d:\Google Drive Sync\Computer\ToDoTracker\ToDoTracker.Tests\obj\Debug\net8.0-windows\ToDoTracker.Tests.GeneratedMSBuildEditorConfig.editorconfig
+d:\Google Drive Sync\Computer\ToDoTracker\ToDoTracker.Tests\obj\Debug\net8.0-windows\ToDoTracker.Tests.AssemblyInfoInputs.cache
+d:\Google Drive Sync\Computer\ToDoTracker\ToDoTracker.Tests\obj\Debug\net8.0-windows\ToDoTracker.Tests.AssemblyInfo.cs
+d:\Google Drive Sync\Computer\ToDoTracker\ToDoTracker.Tests\obj\Debug\net8.0-windows\ToDoTracker.Tests.csproj.CoreCompileInputs.cache
