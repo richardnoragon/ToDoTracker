@@ -1,0 +1,9 @@
+Welcome to the world of C#! It's great that you're diving in! Let's address your questions and help bridge the gap between Python and C#:
+
+1. **Unit Tests in C#**: Yes, C# has robust support for unit testing. The most common framework is **MSTest**, but many developers also use **NUnit** or **xUnit**—both are popular and well-supported options. With these frameworks, you can write and organize unit tests in a way similar to Python's `unittest` or `pytest`.
+
+2. **README.md**: While C# itself doesn't have a direct equivalent to `README.md`, developers often create `README.md` files for their projects to document usage, setup, and other instructions, just as in Python. This is common practice in repositories, regardless of programming language. Tools like Visual Studio and dotnet CLI work seamlessly with repositories that include `README.md`.
+
+3. **requirements.txt Equivalent**: C# typically uses the **NuGet package manager** to handle dependencies. Instead of a `requirements.txt` file, you manage dependencies in the `*.csproj` file, where NuGet references are listed automatically when packages are installed. You can also use a `packages.config` file for legacy projects, though it's less common now.
+
+Let me know if you’d like examples or help getting started with any of these! You’re on a great path. 🙂

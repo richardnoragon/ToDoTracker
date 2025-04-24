@@ -1,0 +1,145 @@
+<UserControl x:Class="ToDoTracker.Views.KanbanView"
+             x:ClassModifier="public"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="800">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- To Do Column -->
+        <Border Grid.Column="0" Background="#FFECECEC" CornerRadius="5" Margin="5">
+            <DockPanel>
+                <TextBlock Text="To Do" DockPanel.Dock="Top" FontSize="16" FontWeight="Bold" Margin="10,5"/>
+                <ListView ItemsSource="{Binding TodoTasks}"
+                         AllowDrop="True"
+                         PreviewMouseMove="ListView_PreviewMouseMove"
+                         DragOver="TodoTasks_DragOver"
+                         Drop="TodoTasks_Drop"
+                         Background="Transparent"
+                         BorderThickness="0">
+                    <ListView.ItemTemplate>
+                        <DataTemplate>
+                            <Border Background="{Binding Status, Converter={StaticResource StatusToColorConverter}}"
+                                    CornerRadius="3"
+                                    Padding="8">
+                                <StackPanel>
+                                    <DockPanel>
+                                        <TextBlock Text="{Binding Title}" FontWeight="Bold"/>
+                                        <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" Margin="5,0,0,0">
+                                            <TextBlock Text="🔗" ToolTip="Has Dependencies" Margin="0,0,5,0"
+                                                     Visibility="{Binding DependsOnTaskId, Converter={StaticResource NullToVisibilityConverter}}"/>
+                                            <TextBlock Text="⛔" ToolTip="Blocked by Dependencies" Margin="0,0,5,0"
+                                                     Visibility="{Binding IsBlocked, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                                            <TextBlock Text="⏱" ToolTip="Has Time Tracking" Margin="0,0,5,0"
+                                                     Visibility="{Binding TimeSpent, Converter={StaticResource NullToVisibilityConverter}}"/>
+                                        </StackPanel>
+                                    </DockPanel>
+                                    <TextBlock Text="{Binding DueDate, StringFormat=Due: {0:d}}" Foreground="#666"/>
+                                    <TextBlock Text="{Binding Priority}" Foreground="#666"/>
+                                    <Button Content="📝 Notes" 
+                                            Margin="0,5,0,0"
+                                            Click="OpenMarkdownButton_Click"
+                                            Tag="{Binding}"
+                                            HorizontalAlignment="Left"/>
+                                </StackPanel>
+                            </Border>
+                        </DataTemplate>
+                    </ListView.ItemTemplate>
+                </ListView>
+            </DockPanel>
+        </Border>
+
+        <!-- In Progress Column -->
+        <Border Grid.Column="1" Background="#FFF0F7FF" CornerRadius="5" Margin="5">
+            <DockPanel>
+                <TextBlock Text="In Progress" DockPanel.Dock="Top" FontSize="16" FontWeight="Bold" Margin="10,5"/>
+                <ListView ItemsSource="{Binding InProgressTasks}"
+                         AllowDrop="True"
+                         PreviewMouseMove="ListView_PreviewMouseMove"
+                         DragOver="InProgressTasks_DragOver"
+                         Drop="InProgressTasks_Drop"
+                         Background="Transparent"
+                         BorderThickness="0">
+                    <ListView.ItemTemplate>
+                        <DataTemplate>
+                            <Border Background="{Binding Status, Converter={StaticResource StatusToColorConverter}}"
+                                    CornerRadius="3"
+                                    Padding="8">
+                                <StackPanel>
+                                    <DockPanel>
+                                        <TextBlock Text="{Binding Title}" FontWeight="Bold"/>
+                                        <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" Margin="5,0,0,0">
+                                            <TextBlock Text="🔗" ToolTip="Has Dependencies" Margin="0,0,5,0"
+                                                     Visibility="{Binding DependsOnTaskId, Converter={StaticResource NullToVisibilityConverter}}"/>
+                                            <TextBlock Text="⛔" ToolTip="Blocked by Dependencies" Margin="0,0,5,0"
+                                                     Visibility="{Binding IsBlocked, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                                            <TextBlock Text="⏱" ToolTip="Has Time Tracking" Margin="0,0,5,0"
+                                                     Visibility="{Binding TimeSpent, Converter={StaticResource NullToVisibilityConverter}}"/>
+                                        </StackPanel>
+                                    </DockPanel>
+                                    <TextBlock Text="{Binding DueDate, StringFormat=Due: {0:d}}" Foreground="#666"/>
+                                    <TextBlock Text="{Binding Priority}" Foreground="#666"/>
+                                    <Button Content="📝 Notes" 
+                                            Margin="0,5,0,0"
+                                            Click="OpenMarkdownButton_Click"
+                                            Tag="{Binding}"
+                                            HorizontalAlignment="Left"/>
+                                </StackPanel>
+                            </Border>
+                        </DataTemplate>
+                    </ListView.ItemTemplate>
+                </ListView>
+            </DockPanel>
+        </Border>
+
+        <!-- Completed Column -->
+        <Border Grid.Column="2" Background="#FFF0FFF0" CornerRadius="5" Margin="5">
+            <DockPanel>
+                <TextBlock Text="Completed" DockPanel.Dock="Top" FontSize="16" FontWeight="Bold" Margin="10,5"/>
+                <ListView ItemsSource="{Binding CompletedTasks}"
+                         AllowDrop="True"
+                         PreviewMouseMove="ListView_PreviewMouseMove"
+                         DragOver="CompletedTasks_DragOver"
+                         Drop="CompletedTasks_Drop"
+                         Background="Transparent"
+                         BorderThickness="0">
+                    <ListView.ItemTemplate>
+                        <DataTemplate>
+                            <Border Background="{Binding Status, Converter={StaticResource StatusToColorConverter}}"
+                                    CornerRadius="3"
+                                    Padding="8">
+                                <StackPanel>
+                                    <DockPanel>
+                                        <TextBlock Text="{Binding Title}" FontWeight="Bold"/>
+                                        <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" Margin="5,0,0,0">
+                                            <TextBlock Text="🔗" ToolTip="Has Dependencies" Margin="0,0,5,0"
+                                                     Visibility="{Binding DependsOnTaskId, Converter={StaticResource NullToVisibilityConverter}}"/>
+                                            <TextBlock Text="⛔" ToolTip="Blocked by Dependencies" Margin="0,0,5,0"
+                                                     Visibility="{Binding IsBlocked, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                                            <TextBlock Text="⏱" ToolTip="Has Time Tracking" Margin="0,0,5,0"
+                                                     Visibility="{Binding TimeSpent, Converter={StaticResource NullToVisibilityConverter}}"/>
+                                        </StackPanel>
+                                    </DockPanel>
+                                    <TextBlock Text="{Binding DueDate, StringFormat=Due: {0:d}}" Foreground="#666"/>
+                                    <TextBlock Text="{Binding Priority}" Foreground="#666"/>
+                                    <Button Content="📝 Notes" 
+                                            Margin="0,5,0,0"
+                                            Click="OpenMarkdownButton_Click"
+                                            Tag="{Binding}"
+                                            HorizontalAlignment="Left"/>
+                                </StackPanel>
+                            </Border>
+                        </DataTemplate>
+                    </ListView.ItemTemplate>
+                </ListView>
+            </DockPanel>
+        </Border>
+    </Grid>
+</UserControl>

@@ -1,0 +1,110 @@
+<Window x:Class="ToDoTracker.Views.TaskDialog"
+        x:ClassModifier="public"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:ToDoTracker.Views"
+        xmlns:models="clr-namespace:ToDoTracker.Models"
+        mc:Ignorable="d"
+        Title="Task Details"
+        Height="600" Width="500" WindowStartupLocation="CenterOwner">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="Auto"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Title -->
+        <Label Grid.Row="0" Grid.Column="0" Content="Title:" VerticalAlignment="Center"/>
+        <TextBox x:Name="TitleTextBox" Grid.Row="0" Grid.Column="1" Grid.ColumnSpan="2" Margin="0,5"/>
+
+        <!-- Description -->
+        <Label Grid.Row="1" Grid.Column="0" Content="Description:" VerticalAlignment="Top"/>
+        <TextBox x:Name="DescriptionTextBox" Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2" 
+                TextWrapping="Wrap" AcceptsReturn="True" Height="60" Margin="0,5"/>
+
+        <!-- Due Date -->
+        <Label Grid.Row="2" Grid.Column="0" Content="Due Date:" VerticalAlignment="Center"/>
+        <DatePicker x:Name="DueDatePicker" Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="2" Margin="0,5"/>
+
+        <!-- Priority -->
+        <Label Grid.Row="3" Grid.Column="0" Content="Priority:" VerticalAlignment="Center"/>
+        <ComboBox x:Name="PriorityComboBox" Grid.Row="3" Grid.Column="1" Grid.ColumnSpan="2" Margin="0,5"/>
+
+        <!-- Status -->
+        <Label Grid.Row="4" Grid.Column="0" Content="Status:" VerticalAlignment="Center"/>
+        <ComboBox x:Name="StatusComboBox" Grid.Row="4" Grid.Column="1" Grid.ColumnSpan="2" Margin="0,5"
+                  SelectionChanged="StatusComboBox_SelectionChanged"/>
+
+        <!-- Category -->
+        <Label Grid.Row="5" Grid.Column="0" Content="Category:" VerticalAlignment="Center"/>
+        <ComboBox x:Name="CategoryComboBox" Grid.Row="5" Grid.Column="1" Margin="0,5"/>
+        <Button Grid.Row="5" Grid.Column="2" Content="+" Width="30" Margin="5"
+                Click="AddCategoryButton_Click" ToolTip="Add New Category"/>
+
+        <!-- New Category Input -->
+        <Label Grid.Row="6" Grid.Column="0" Content="New Category:" VerticalAlignment="Center"/>
+        <TextBox x:Name="NewCategoryTextBox" Grid.Row="6" Grid.Column="1" Grid.ColumnSpan="2" Margin="0,5"/>
+
+        <!-- Markdown Link -->
+        <Label Grid.Row="7" Grid.Column="0" Content="Markdown File:" VerticalAlignment="Center"/>
+        <TextBox x:Name="MarkdownLinkTextBox" Grid.Row="7" Grid.Column="1" Margin="0,5" IsReadOnly="True"/>
+        <Button Grid.Row="7" Grid.Column="2" Content="..." Width="30" Margin="5"
+                Click="BrowseMarkdownButton_Click" ToolTip="Browse for Markdown File"/>
+
+        <!-- Recurrence -->
+        <Label Grid.Row="8" Grid.Column="0" Content="Recurring:" VerticalAlignment="Center"/>
+        <StackPanel Grid.Row="8" Grid.Column="1" Grid.ColumnSpan="2" Orientation="Horizontal" Margin="0,5">
+            <CheckBox x:Name="IsRecurringCheckBox" VerticalAlignment="Center" Margin="0,0,10,0" 
+                     Checked="IsRecurringCheckBox_Checked" Unchecked="IsRecurringCheckBox_Checked"/>
+            <ComboBox x:Name="RecurrenceTypeComboBox" Width="120" IsEnabled="{Binding IsChecked, ElementName=IsRecurringCheckBox}"/>
+            <Label Content="Every" Margin="5,0"/>
+            <TextBox x:Name="RecurrenceIntervalTextBox" Width="40" IsEnabled="{Binding IsChecked, ElementName=IsRecurringCheckBox}"/>
+            <ComboBox x:Name="RecurrenceUnitComboBox" Width="80" Margin="5,0" IsEnabled="{Binding IsChecked, ElementName=IsRecurringCheckBox}"/>
+        </StackPanel>
+
+        <!-- Dependencies -->
+        <Label Grid.Row="9" Grid.Column="0" Content="Depends On:" VerticalAlignment="Center"/>
+        <Grid Grid.Row="9" Grid.Column="1" Grid.ColumnSpan="2" Margin="0,5">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <ComboBox x:Name="DependsOnComboBox" 
+                     DisplayMemberPath="Title"
+                     SelectionChanged="DependsOnComboBox_SelectionChanged"/>
+            <Button Grid.Column="1" Content="❌" Width="30" Margin="5,0,0,0"
+                    Click="RemoveDependencyButton_Click" 
+                    ToolTip="Remove Dependency"
+                    Visibility="{Binding SelectedItem, ElementName=DependsOnComboBox, Converter={StaticResource NullToVisibilityConverter}}"/>
+        </Grid>
+
+        <!-- Task Status Warning -->
+        <TextBlock x:Name="StatusWarningTextBlock" Grid.Row="10" Grid.Column="0" Grid.ColumnSpan="3" 
+                   Foreground="Red" TextWrapping="Wrap" Margin="0,5"
+                   Visibility="Collapsed"/>
+
+        <!-- Buttons -->
+        <StackPanel Grid.Row="11" Grid.Column="0" Grid.ColumnSpan="3" 
+                    Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,10,0,0">
+            <Button Content="Save" Width="75" Click="SaveButton_Click" Margin="0,0,10,0"/>
+            <Button Content="Cancel" Width="75" Click="CancelButton_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>

@@ -1,0 +1,45 @@
+<Window x:Class="ToDoTracker.Views.MarkdownEditorWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        mc:Ignorable="d"
+        Title="Markdown Editor" Height="450" Width="800"
+        WindowStartupLocation="CenterOwner">
+    <DockPanel>
+        <ToolBar DockPanel.Dock="Top">
+            <Button Click="SaveButton_Click" ToolTip="Save">
+                <Image Source="/Images/save.png" Width="16" Height="16"/>
+            </Button>
+            <Button Click="PreviewButton_Click" ToolTip="Toggle Preview">
+                <Image Source="/Images/preview.png" Width="16" Height="16"/>
+            </Button>
+        </ToolBar>
+        
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <TextBox x:Name="EditorBox" 
+                     Grid.Column="0" 
+                     AcceptsReturn="True" 
+                     TextWrapping="Wrap"
+                     FontFamily="Consolas"
+                     Padding="5"
+                     TextChanged="MarkdownEditor_TextChanged"/>
+
+            <GridSplitter Grid.Column="1" 
+                          Width="5" 
+                          ResizeBehavior="PreviousAndNext"
+                          ResizeDirection="Columns"
+                          Background="#DDDDDD"/>
+
+            <FlowDocumentScrollViewer Grid.Column="2">
+                <FlowDocument x:Name="PreviewPane"/>
+            </FlowDocumentScrollViewer>
+        </Grid>
+    </DockPanel>
+</Window>

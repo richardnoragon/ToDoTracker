@@ -1,0 +1,34 @@
+﻿<Window x:Class="ToDoTracker.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:ToDoTracker"
+        mc:Ignorable="d"
+        Title="ToDo Tracker" Height="800" Width="1200"
+        WindowStartupLocation="CenterScreen">
+    <DockPanel>
+        <ToolBar DockPanel.Dock="Top">
+            <Button Content="Add Task" Click="AddTask_Click"/>
+            <Button Content="Edit Task" Click="EditTask_Click"/>
+            <Button Content="Delete Task" Click="DeleteTask_Click"/>
+            <Separator/>
+            <TextBlock Text="Search:" VerticalAlignment="Center" Margin="5,0"/>
+            <TextBox Width="200" Text="{Binding SearchQuery, UpdateSourceTrigger=PropertyChanged}" 
+                     ToolTip="Search in task title, description, category, and markdown files"/>
+            <Separator/>
+            <ToggleButton x:Name="KanbanViewButton" Content="Kanban View" Click="KanbanViewButton_Checked"/>
+            <ToggleButton x:Name="CalendarViewButton" Content="Calendar View" Click="CalendarViewButton_Checked"/>
+        </ToolBar>
+
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            
+            <Grid x:Name="ContentArea" Grid.Column="0"/>
+            <ContentControl x:Name="TimerContent" Grid.Column="1" Width="250"/>
+        </Grid>
+    </DockPanel>
+</Window>
